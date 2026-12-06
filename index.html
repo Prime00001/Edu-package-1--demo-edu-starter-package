@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunrise Ideal School & College | Edu Plan 1 Demo - Code agency</title>
+  <meta name="description" content="Sunrise Ideal School & College - Official Website Demo for Educational Platform Plan 1: Starter School by Code agency." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Hind Siliguri (Bangla) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+            en: ['"Inter"', 'sans-serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+            emeraldAccent: '#10b981',
+          },
+          boxShadow: {
+            'neumorphic-dark': '8px 8px 16px #090d16, -8px -8px 16px #172136',
+            'neumorphic-light': '8px 8px 16px #d1d5db, -8px -8px 16px #ffffff',
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom Glassmorphism */
+    .glass-card {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    /* Smooth Fade Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4f46e5;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0b1120] dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Demo Banner (Code agency Plan 1 Showcase) -->
+  <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 text-white text-xs sm:text-sm py-1.5 px-3 text-center font-medium relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-flex items-center gap-1.5 bg-black/25 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>EDU PLAN 1: STARTER SCHOOL DEMO</span>
+      </span>
+      <span id="banner-text" class="opacity-95">নমুনা ওয়েবসাইট — নিচে থাকা Admin Panel বাটনে ক্লিক করে আপনি নিজেই তথ্য পরিবর্তন করে দেখতে পারেন!</span>
+    </div>
+  </div>
+
+  <!-- Compact Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 glass-card bg-white/85 dark:bg-[#0f172a]/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo & Institution Name -->
+        <a href="#home" class="flex items-center gap-2.5 min-w-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shrink-0 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-graduation-cap text-lg"></i>
+          </div>
+          <div class="truncate">
+            <h1 id="nav-school-name" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate leading-tight">
+              সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজ
+            </h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-en truncate">
+              EIIN: <span id="nav-eiin">108452</span> • Est. 2004
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#home" data-i18n="nav_home" class="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">হোম</a>
+          <a href="#about" data-i18n="nav_about" class="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">পরিচিতি ও বাণী</a>
+          <a href="#notices" data-i18n="nav_notices" class="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">নোটিশ বোর্ড</a>
+          <a href="#gallery" data-i18n="nav_gallery" class="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">ফটো গ্যালারি</a>
+          <a href="#contact" data-i18n="nav_contact" class="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">যোগাযোগ</a>
+        </nav>
+
+        <!-- Action Controls (Language, Theme, Mobile Menu) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Language Toggle -->
+          <button id="lang-toggle" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5 cursor-pointer" title="Switch Language">
+            <i class="fa-solid fa-language text-indigo-500"></i>
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition cursor-pointer" title="Toggle Dark/Light Theme">
+            <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm cursor-pointer">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0f172a] border-t border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2 shadow-xl">
+      <a href="#home" onclick="toggleMobileMenu()" data-i18n="nav_home" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">হোম</a>
+      <a href="#about" onclick="toggleMobileMenu()" data-i18n="nav_about" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">পরিচিতি ও বাণী</a>
+      <a href="#notices" onclick="toggleMobileMenu()" data-i18n="nav_notices" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">নোটিশ বোর্ড</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" data-i18n="nav_gallery" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">ফটো গ্যালারি</a>
+      <a href="#contact" onclick="toggleMobileMenu()" data-i18n="nav_contact" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">যোগাযোগ</a>
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+        <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 text-xs font-semibold flex items-center justify-center gap-2">
+          <i class="fa-solid fa-sliders"></i>
+          <span data-i18n="btn_admin">অ্যাডমিন কন্ট্রোল প্যানেল</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Latest Scrolling Ticker Notice -->
+  <div class="bg-slate-100 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800/80 py-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+      <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span data-i18n="ticker_label">জরুরি নোটিশ</span>
+      </span>
+      <marquee id="notice-ticker" behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer" onclick="document.getElementById('notices').scrollIntoView()">
+        • ২০২৬ শিক্ষাবর্ষে প্লে থেকে নবম শ্রেণি পর্যন্ত ভর্তি চলছে • অর্ধ-বার্ষিক পরীক্ষার রুটিন প্রকাশিত হয়েছে • আগামী রবিবার পবিত্র শব-ই-বরাত উপলক্ষে বিদ্যালয় বন্ধ থাকবে।
+      </marquee>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative overflow-hidden py-12 sm:py-20 lg:py-24">
+    <!-- Decorative Background Glows -->
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Left Text Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left animate-fade-in">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              <i class="fa-solid fa-award mr-1"></i> <span data-i18n="hero_badge">শিক্ষা বোর্ড অনুমোদিত আদর্শ বিদ্যাপীঠ</span>
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-en">
+              EIIN: <span id="hero-eiin">108452</span>
+            </span>
+          </div>
+
+          <h2 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight">
+            সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজ
+          </h2>
+
+          <p id="hero-tagline" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            সুশিক্ষা, নৈতিকতা ও আধুনিক প্রযুক্তির সমন্বয়ে আগামীর যোগ্য নাগরিক গড়ে তোলাই আমাদের অঙ্গীকার। অভিজ্ঞ শিক্ষকমণ্ডলী ও মনোরম পরিবেশে আপনার সন্তানের উজ্জ্বল ভবিষ্যৎ নিশ্চিত করুন।
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+            <a href="#notices" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-600/25 flex items-center gap-2 transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-clipboard-list"></i>
+              <span data-i18n="btn_view_notices">নোটিশ বোর্ড দেখুন</span>
+            </a>
+
+            <a id="hero-whatsapp-btn" href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20ভর্তি%20ও%20স্কুল%20সম্পর্কে%20তথ্য%20জানতে%20চাই।" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition transform hover:-translate-y-0.5">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span data-i18n="btn_whatsapp">হোয়াটসঅ্যাপে যোগাযোগ</span>
+            </a>
+          </div>
+
+          <!-- Key Quick Stats -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 max-w-lg mx-auto lg:mx-0">
+            <div class="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 font-en">22+</div>
+              <div data-i18n="stat_years" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">বছরের গৌরব</div>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-en">1,450+</div>
+              <div data-i18n="stat_students" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">শিক্ষার্থী</div>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-amber-500 font-en">99.4%</div>
+              <div data-i18n="stat_pass" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">পাশের হার</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Campus Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-slate-800/80 p-3 border border-slate-200 dark:border-slate-700/70 shadow-2xl">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+              <img 
+                src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80" 
+                onerror="this.src='https://placehold.co/800x600/1e293b/e2e8f0?text=Sunrise+Ideal+Campus'"
+                alt="School Campus" 
+                class="w-full h-full object-cover transform hover:scale-105 transition duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold" data-i18n="campus_label">মেইন একাডেমিক ভবন</span>
+                  <p class="text-sm font-bold" data-i18n="campus_loc">মিরপুর-১০, ঢাকা-১২১৬</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-white/15 backdrop-blur-md text-xs font-semibold">
+                  <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> CCTV & Wi-Fi
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & PRINCIPAL'S MESSAGE SECTION -->
+  <section id="about" class="py-14 sm:py-20 bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400" data-i18n="about_sub">আমাদের সম্পর্কে</span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="about_title">প্রতিষ্ঠানের পরিচিতি ও অধ্যক্ষের বাণী</h3>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left: School History & Mission/Vision -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="history_heading">প্রতিষ্ঠানের ইতিহাস</h4>
+            </div>
+            <p id="about-history-text" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              ২০০৪ সালে প্রতিষ্ঠিত সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজ শুরু থেকেই মানসম্মত শিক্ষা বিস্তারে অগ্রণী ভূমিকা পালন করে আসছে। আধুনিক বিজ্ঞানাগার, সমৃদ্ধ লাইব্রেরি, কম্পিউটার ল্যাব এবং সহ-শিক্ষা কার্যক্রমের মাধ্যমে আমরা শিক্ষার্থীদের মেধা ও মননের পরিপূর্ণ বিকাশে কাজ করছি।
+            </p>
+          </div>
+
+          <!-- Mission & Vision Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-3xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h5 class="font-bold text-slate-900 dark:text-white mb-1.5" data-i18n="mission_title">আমাদের লক্ষ্য (Mission)</h5>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="mission_desc">
+                প্রতিটি শিক্ষার্থীকে নৈতিক মূল্যবোধসম্পন্ন, বিজ্ঞানমনস্ক ও আত্মবিশ্বাসী মানুষ হিসেবে গড়ে তোলা।
+              </p>
+            </div>
+
+            <div class="p-5 rounded-3xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-eye"></i>
+              </div>
+              <h5 class="font-bold text-slate-900 dark:text-white mb-1.5" data-i18n="vision_title">আমাদের উদ্দেশ্য (Vision)</h5>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="vision_desc">
+                ডিজিটাল শিক্ষা ব্যবস্থার মাধ্যমে জাতীয় ও আন্তর্জাতিক পর্যায়ে প্রতিযোগিতা করার মতো যোগ্য প্রজন্ম তৈরি করা।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Principal's Message Card -->
+        <div class="lg:col-span-6">
+          <div class="h-full p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-white to-indigo-50/50 dark:from-slate-800/90 dark:to-slate-900 border border-indigo-200/70 dark:border-indigo-500/20 shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-6 text-center sm:text-left">
+                <img 
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" 
+                  onerror="this.src='https://placehold.co/200x200/4f46e5/ffffff?text=Principal'"
+                  alt="Principal" 
+                  class="w-24 h-24 rounded-2xl object-cover border-2 border-indigo-500 shadow-md shrink-0"
+                />
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white mb-2" data-i18n="principal_badge">অধ্যক্ষের বাণী</span>
+                  <h4 id="principal-name" class="text-xl font-bold text-slate-900 dark:text-white">প্রফেসর ড. মাহমুদুল হাসান</h4>
+                  <p class="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-medium" data-i18n="principal_qual">এম.এসসি (প্রথম শ্রেণি), পিএইচ.ডি (ঢাকা বিশ্ববিদ্যালয়)</p>
+                </div>
+              </div>
+
+              <div class="relative">
+                <i class="fa-solid fa-quote-left text-3xl text-indigo-500/20 mb-2 block"></i>
+                <p id="principal-message" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed italic">
+                  "প্রিয় শিক্ষার্থী ও সম্মানিত অভিভাবকবৃন্দ, আসসালামু আলাইকুম। শিক্ষা কেবল পরীক্ষার ভালো ফলাফলের মধ্যে সীমাবদ্ধ নয়; বরং চরিত্র গঠন ও মানবিক গুণাবলি অর্জনই প্রকৃত শিক্ষা। সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজে আমরা প্রতিটি শিক্ষার্থীর প্রতি আলাদা যত্ন নিই এবং অভিভাবকদের সাথে নিবিড় যোগাযোগ রক্ষা করি।"
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700/70 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span data-i18n="principal_footer">অধ্যক্ষ, সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজ</span>
+              <span class="font-en font-semibold text-indigo-600 dark:text-indigo-400">Verified Portal</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DIGITAL NOTICE BOARD SECTION -->
+  <section id="notices" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header & Search/Filter Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400" data-i18n="notice_sub">তাৎক্ষণিক আপডেট</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="notice_title">ডিজিটাল নোটিশ বোর্ড</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="notice_desc">পরীক্ষা, ছুটি ও ভর্তি সংক্রান্ত সর্বশেষ বিজ্ঞপ্তিগুলো এখানে দেখুন</p>
+        </div>
+
+        <!-- Search & Category Filter -->
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input 
+              type="text" 
+              id="notice-search" 
+              oninput="renderNotices()" 
+              placeholder="নোটিশ খুঁজুন..." 
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <select 
+            id="notice-category-filter" 
+            onchange="renderNotices()" 
+            class="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+          >
+            <option value="all" data-i18n="cat_all">সব ক্যাটাগরি</option>
+            <option value="Admission" data-i18n="cat_admission">ভর্তি (Admission)</option>
+            <option value="Exam" data-i18n="cat_exam">পরীক্ষা (Exam)</option>
+            <option value="Holiday" data-i18n="cat_holiday">ছুটি (Holiday)</option>
+            <option value="General" data-i18n="cat_general">সাধারণ (General)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Notice List Container -->
+      <div id="notice-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Dynamically rendered by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY SECTION -->
+  <section id="gallery" class="py-14 sm:py-20 bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" data-i18n="gallery_sub">ক্যাম্পাস জীবন</span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="gallery_title">ফটো গ্যালারি</h3>
+      </div>
+
+      <!-- Gallery Filter Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button onclick="filterGallery('all')" class="gallery-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer" data-filter="all" data-i18n="gal_all">সব ছবি</button>
+        <button onclick="filterGallery('Campus')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition cursor-pointer" data-filter="Campus" data-i18n="gal_campus">ক্যাম্পাস ও শ্রেণিকক্ষ</button>
+        <button onclick="filterGallery('Lab')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition cursor-pointer" data-filter="Lab" data-i18n="gal_lab">বিজ্ঞান ও কম্পিউটার ল্যাব</button>
+        <button onclick="filterGallery('Events')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition cursor-pointer" data-filter="Events" data-i18n="gal_events">বার্ষিক ক্রীড়া ও অনুষ্ঠান</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Dynamically rendered by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT & LOCATION SECTION -->
+  <section id="contact" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400" data-i18n="contact_sub">সরাসরি যোগাযোগ</span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="contact_title">অফিস ও ক্যাম্পাসের ঠিকানা</h3>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left Contact Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 dark:text-white" data-i18n="addr_label">ক্যাম্পাসের ঠিকানা</h4>
+              <p id="contact-address" class="text-sm text-slate-600 dark:text-slate-300 mt-1">বাড়ি #২৪, রোড #০৫, ব্লক-সি, মিরপুর-১০, ঢাকা-১২১৬</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 dark:text-white" data-i18n="phone_label">অফিস মোবাইল নম্বর</h4>
+              <p id="contact-phone" class="text-sm text-slate-600 dark:text-slate-300 mt-1 font-en">+880 1700-000000, +880 2-9000000</p>
+              <p class="text-xs text-slate-400 mt-0.5" data-i18n="office_hours">শনি - বৃহস্পতি: সকাল ৮:০০ - বিকাল ৪:০০</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 dark:text-white" data-i18n="email_label">ইমেইল ঠিকানা</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 font-en">info@sunriseideal.edu.bd</p>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <a href="tel:+8801700000000" class="py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition">
+              <i class="fa-solid fa-phone"></i>
+              <span data-i18n="btn_call_now">সরাসরি কল করুন</span>
+            </a>
+            <a href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span data-i18n="btn_wa_chat">WhatsApp চ্যাট</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Styled Map Card -->
+        <div class="lg:col-span-7">
+          <div class="h-full min-h-[300px] rounded-3xl overflow-hidden bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 relative shadow-lg flex flex-col justify-between">
+            <iframe 
+              title="Campus Location Map"
+              class="w-full h-full min-h-[320px] border-0 filter dark:invert-[90%] dark:hue-rotate-180"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=90.3580%2C23.8000%2C90.3780%2C23.8140&amp;layer=mapnik&amp;marker=23.8069%2C90.3687">
+            </iframe>
+            <div class="bg-white/95 dark:bg-slate-900/95 px-4 py-2.5 text-xs flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
+              <span class="font-medium text-slate-700 dark:text-slate-300"><i class="fa-solid fa-map-pin text-rose-500 mr-1.5"></i> মিরপুর-১০ গোলচত্বর সংলগ্ন, ঢাকা</span>
+              <a href="https://maps.google.com/?q=Mirpur+10,+Dhaka" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Google Maps ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & ADMIN PANEL TRIGGER -->
+  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        
+        <div class="text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span id="footer-school-name" class="text-lg font-bold text-white">সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজ</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2 max-w-md" data-i18n="footer_desc">
+            শিক্ষা, শৃঙ্খলা ও নৈতিকতার আলোয় উদ্ভাসিত একটি আদর্শ শিক্ষা প্রতিষ্ঠান।
+          </p>
+        </div>
+
+        <!-- Admin Panel Login Trigger Button -->
+        <div class="flex flex-col items-center md:items-end gap-2">
+          <button onclick="openAdminModal()" class="px-5 py-2.5 rounded-2xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/40 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-user-shield"></i>
+            <span data-i18n="btn_admin">Admin Panel (কন্ট্রোল প্যানেল)</span>
+          </button>
+          <span class="text-[11px] text-slate-400 font-en">Demo Password: <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400">admin123</code></span>
+        </div>
+
+      </div>
+
+      <!-- Bottom Credits -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Sunrise Ideal School & College. All Rights Reserved.</p>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+            Designed & Developed by <strong class="text-indigo-400 font-en">Code agency</strong>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-en">
+            Edu Plan 1
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTICE DETAILS MODAL -->
+  <div id="notice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative animate-fade-in">
+      <button onclick="closeNoticeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-2 mb-3">
+        <span id="modal-notice-cat" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-500">Category</span>
+        <span id="modal-notice-date" class="text-xs text-slate-400 font-en">Date</span>
+      </div>
+      <h4 id="modal-notice-title" class="text-xl font-bold text-slate-900 dark:text-white mb-4">Notice Title</h4>
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line" id="modal-notice-body">
+        Notice details here...
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeNoticeModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 cursor-pointer" data-i18n="btn_close">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeLightbox()">
+    <div class="max-w-3xl w-full relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-rose-500 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl bg-slate-950" />
+      <p id="lightbox-caption" class="text-center text-white text-sm font-medium mt-3"></p>
+    </div>
+  </div>
+
+  <!-- BUILT-IN DEMO ADMIN PANEL MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button onclick="closeAdminModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Step 1: Login Screen -->
+      <div id="admin-login-view" class="max-w-sm mx-auto py-6 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-600/15 text-indigo-500 flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">অ্যাডমিন কন্ট্রোল প্যানেল</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          কারো সাহায্য ছাড়াই ওয়েবসাইটের লেখা, নোটিশ ও ছবি পরিবর্তন করতে পাসওয়ার্ড দিয়ে প্রবেশ করুন।
+        </p>
+        <div class="text-left">
+          <label class="block text-xs font-semibold mb-1.5 text-slate-600 dark:text-slate-300">পাসওয়ার্ড (Demo: <span class="text-emerald-500 font-en">admin123</span>)</label>
+          <input 
+            type="password" 
+            id="admin-password-input" 
+            value="admin123"
+            onkeypress="if(event.key==='Enter') loginAdmin()"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <p id="admin-login-error" class="text-xs text-rose-500 mt-1.5 hidden">ভুল পাসওয়ার্ড! অনুগ্রহ করে admin123 লিখুন।</p>
+        </div>
+        <button onclick="loginAdmin()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-lg cursor-pointer">
+          লগইন করুন
+        </button>
+      </div>
+
+      <!-- Step 2: Admin Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 pr-10">
+          <div>
+            <span class="text-xs font-semibold text-emerald-500 uppercase tracking-wider">Starter School Admin Panel</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">ওয়েবসাইট ম্যানেজমেন্ট ড্যাশবোর্ড</h3>
+          </div>
+          <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white text-xs font-semibold transition cursor-pointer">
+            <i class="fa-solid fa-rotate-left mr-1"></i> রিসেট ডেমো ডাটা
+          </button>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchAdminTab('general')" id="tab-btn-general" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white cursor-pointer">
+            <i class="fa-solid fa-school mr-1.5"></i> স্কুলের তথ্য ও বাণী
+          </button>
+          <button onclick="switchAdminTab('notices')" id="tab-btn-notices" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">
+            <i class="fa-solid fa-bullhorn mr-1.5"></i> নোটিশ যোগ/মুছুন
+          </button>
+          <button onclick="switchAdminTab('gallery')" id="tab-btn-gallery" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">
+            <i class="fa-solid fa-images mr-1.5"></i> গ্যালারি ছবি আপলোড
+          </button>
+        </div>
+
+        <!-- Tab 1: Edit School Info & Principal Message -->
+        <div id="admin-tab-general" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">প্রতিষ্ঠানের নাম</label>
+              <input type="text" id="edit-school-name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">EIIN নম্বর</label>
+              <input type="text" id="edit-eiin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">হোম পেজ পরিচিতি (Tagline)</label>
+            <textarea id="edit-tagline" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">অধ্যক্ষের নাম</label>
+              <input type="text" id="edit-principal-name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">অফিস মোবাইল ও ঠিকানা</label>
+              <input type="text" id="edit-address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">অধ্যক্ষের বাণী</label>
+            <textarea id="edit-principal-msg" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+          </div>
+
+          <button onclick="saveGeneralInfo()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md cursor-pointer">
+            <i class="fa-solid fa-check mr-1.5"></i> পরিবর্তন সেভ করুন
+          </button>
+        </div>
+
+        <!-- Tab 2: Manage Notices -->
+        <div id="admin-tab-notices" class="hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold">নতুন নোটিশ প্রকাশ করুন</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="new-notice-title" placeholder="নোটিশের শিরোনাম লিখুন..." class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+              <select id="new-notice-cat" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+                <option value="Admission">ভর্তি (Admission)</option>
+                <option value="Exam">পরীক্ষা (Exam)</option>
+                <option value="Holiday">ছুটি (Holiday)</option>
+                <option value="General">সাধারণ (General)</option>
+              </select>
+            </div>
+            <textarea id="new-notice-desc" rows="2" placeholder="নোটিশের বিস্তারিত বিবরণ লিখুন..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+            <button onclick="addNewNotice()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">
+              <i class="fa-solid fa-plus mr-1"></i> নোটিশ প্রকাশ করুন
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">বর্তমান নোটিশ তালিকা</h4>
+            <div id="admin-notice-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Manage Gallery -->
+        <div id="admin-tab-gallery" class="hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold">গ্যালারিতে নতুন ছবি যোগ করুন</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="new-gal-title" placeholder="ছবির শিরোনাম (যেমন: বিজ্ঞান মেলা ২০২৬)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+              <select id="new-gal-cat" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+                <option value="Campus">ক্যাম্পাস ও শ্রেণিকক্ষ</option>
+                <option value="Lab">বিজ্ঞান ও কম্পিউটার ল্যাব</option>
+                <option value="Events">বার্ষিক ক্রীড়া ও অনুষ্ঠান</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <div>
+                <label class="block text-[11px] text-slate-500 mb-1">মোবাইল/কম্পিউটার থেকে ছবি বাছাই করুন (JPG/PNG):</label>
+                <input type="file" id="new-gal-file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500 mb-1">অথবা ছবির লিংক (URL) দিন:</label>
+                <input type="text" id="new-gal-url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-en" />
+              </div>
+            </div>
+            <button onclick="addNewGalleryPhoto()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+              <i class="fa-solid fa-upload mr-1"></i> ছবি যোগ করুন
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">গ্যালারির ছবি সমূহ</h4>
+            <div id="admin-gallery-list" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-56 overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-indigo-600 text-white text-xs sm:text-sm font-medium shadow-2xl border border-white/10 animate-fade-in">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-message">সফলভাবে সংরক্ষিত হয়েছে!</span>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Default School Data (Stored in localStorage so user can test live Admin editing)
+    const defaultData = {
+      schoolNameBn: "সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজ",
+      schoolNameEn: "Sunrise Ideal School & College",
+      eiin: "108452",
+      taglineBn: "সুশিক্ষা, নৈতিকতা ও আধুনিক প্রযুক্তির সমন্বয়ে আগামীর যোগ্য নাগরিক গড়ে তোলাই আমাদের অঙ্গীকার। অভিজ্ঞ শিক্ষকমণ্ডলী ও মনোরম পরিবেশে আপনার সন্তানের উজ্জ্বল ভবিষ্যৎ নিশ্চিত করুন।",
+      taglineEn: "Building tomorrow's worthy citizens through quality education, morality, and modern technology. Ensure your child's bright future with experienced teachers.",
+      principalNameBn: "প্রফেসর ড. মাহমুদুল হাসান",
+      principalNameEn: "Prof. Dr. Mahmudul Hasan",
+      principalMsgBn: "\"প্রিয় শিক্ষার্থী ও সম্মানিত অভিভাবকবৃন্দ, আসসালামু আলাইকুম। শিক্ষা কেবল পরীক্ষার ভালো ফলাফলের মধ্যে সীমাবদ্ধ নয়; বরং চরিত্র গঠন ও মানবিক গুণাবলি অর্জনই প্রকৃত শিক্ষা। সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজে আমরা প্রতিটি শিক্ষার্থীর প্রতি আলাদা যত্ন নিই এবং অভিভাবকদের সাথে নিবিড় যোগাযোগ রক্ষা করি।\"",
+      principalMsgEn: "\"Dear students and respected guardians, Assalamu Alaikum. Education is not limited to good exam results; character building and moral values are the true essence of learning. At Sunrise Ideal School & College, we nurture every student with personal care.\"",
+      addressBn: "বাড়ি #২৪, রোড #০৫, ব্লক-সি, মিরপুর-১০, ঢাকা-১২১৬",
+      addressEn: "House #24, Road #05, Block-C, Mirpur-10, Dhaka-1216",
+      notices: [
+        {
+          id: 1,
+          title: "২০২৬ শিক্ষাবর্ষে প্লে থেকে নবম শ্রেণি পর্যন্ত ভর্তি বিজ্ঞপ্তি",
+          category: "Admission",
+          date: "04 Dec 2026",
+          details: "আগামী শিক্ষাবর্ষে প্লে গ্রুপ থেকে নবম শ্রেণি পর্যন্ত সীমিত আসনে শিক্ষার্থী ভর্তি চলছে। অফিস চলাকালীন সময়ে (সকাল ৮টা থেকে বিকাল ৪টা) স্কুল অফিস থেকে ভর্তি ফর্ম সংগ্রহ করা যাবে। প্রয়োজনীয় কাগজপত্র: জন্ম নিবন্ধন সনদের ফটোকপি ও ২ কপি পাসপোর্ট সাইজের ছবি।"
+        },
+        {
+          id: 2,
+          title: "বার্ষিক পরীক্ষার সময়সূচি ও প্রবেশপত্র সংগ্রহ সংক্রান্ত নোটিশ",
+          category: "Exam",
+          date: "28 Nov 2026",
+          details: "সকল শ্রেণির শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ১৫ ডিসেম্বর থেকে বার্ষিক পরীক্ষা শুরু হবে। পরীক্ষার পূর্বেই বকেয়া বেতন পরিশোধ করে অফিস কক্ষ থেকে প্রবেশপত্র (Admit Card) সংগ্রহ করার জন্য নির্দেশ দেওয়া হলো।"
+        },
+        {
+          id: 3,
+          title: "মহান বিজয় দিবস উদযাপন ও বিদ্যালয় বন্ধের বিজ্ঞপ্তি",
+          category: "Holiday",
+          date: "20 Nov 2026",
+          details: "আগামী ১৬ ডিসেম্বর মহান বিজয় দিবস উপলক্ষে বিদ্যালয়ে সকাল ৯টায় আলোচনা সভা, চিত্রাঙ্কন ও সাংস্কৃতিক অনুষ্ঠান অনুষ্ঠিত হবে। উক্ত দিনে নিয়মিত শ্রেণি পাঠদান বন্ধ থাকবে।"
+        },
+        {
+          id: 4,
+          title: "অভিভাবক সমাবেশ ও মতবিনিময় সভা ২০২৬",
+          category: "General",
+          date: "12 Nov 2026",
+          details: "শিক্ষার্থীদের পড়াশোনার মানোন্নয়ন ও উপস্থিতি নিশ্চিতকরণের লক্ষ্যে আগামী শনিবার সকাল ১০টায় বিদ্যালয় মিলনায়তনে অভিভাবক সমাবেশ অনুষ্ঠিত হবে। সকল অভিভাবককে উপস্থিত থাকার জন্য অনুরোধ করা হলো।"
+        }
+      ],
+      gallery: [
+        {
+          id: 101,
+          title: "মূল একাডেমিক ভবন ও ক্যাম্পাস",
+          category: "Campus",
+          url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: 102,
+          title: "আধুনিক বিজ্ঞান ও রসায়ন ল্যাব",
+          category: "Lab",
+          url: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: 103,
+          title: "বার্ষিক ক্রীড়া প্রতিযোগিতা ও পুরস্কার বিতরণ",
+          category: "Events",
+          url: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: 104,
+          title: "মাল্টিমিডিয়া স্মার্ট শ্রেণিকক্ষ",
+          category: "Campus",
+          url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: 105,
+          title: "আইসিটি ও কম্পিউটার ল্যাব",
+          category: "Lab",
+          url: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: 106,
+          title: "বার্ষিক সাংস্কৃতিক অনুষ্ঠান",
+          category: "Events",
+          url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    };
+
+    // Load state from localStorage or fallback to defaultData
+    let appData = JSON.parse(localStorage.getItem('eduPlan1Data')) || JSON.parse(JSON.stringify(defaultData));
+    let currentLang = 'bn';
+    let currentGalleryFilter = 'all';
+
+    // Bilingual UI Dictionary
+    const i18n = {
+      bn: {
+        nav_home: "হোম",
+        nav_about: "পরিচিতি ও বাণী",
+        nav_notices: "নোটিশ বোর্ড",
+        nav_gallery: "ফটো গ্যালারি",
+        nav_contact: "যোগাযোগ",
+        btn_admin: "অ্যাডমিন কন্ট্রোল প্যানেল",
+        ticker_label: "জরুরি নোটিশ",
+        hero_badge: "শিক্ষা বোর্ড অনুমোদিত আদর্শ বিদ্যাপীঠ",
+        btn_view_notices: "নোটিশ বোর্ড দেখুন",
+        btn_whatsapp: "হোয়াটসঅ্যাপে যোগাযোগ",
+        stat_years: "বছরের গৌরব",
+        stat_students: "শিক্ষার্থী",
+        stat_pass: "পাশের হার",
+        campus_label: "মেইন একাডেমিক ভবন",
+        campus_loc: "মিরপুর-১০, ঢাকা-১২১৬",
+        about_sub: "আমাদের সম্পর্কে",
+        about_title: "প্রতিষ্ঠানের পরিচিতি ও অধ্যক্ষের বাণী",
+        history_heading: "প্রতিষ্ঠানের ইতিহাস",
+        mission_title: "আমাদের লক্ষ্য (Mission)",
+        mission_desc: "প্রতিটি শিক্ষার্থীকে নৈতিক মূল্যবোধসম্পন্ন, বিজ্ঞানমনস্ক ও আত্মবিশ্বাসী মানুষ হিসেবে গড়ে তোলা।",
+        vision_title: "আমাদের উদ্দেশ্য (Vision)",
+        vision_desc: "ডিজিটাল শিক্ষা ব্যবস্থার মাধ্যমে জাতীয় ও আন্তর্জাতিক পর্যায়ে প্রতিযোগিতা করার মতো যোগ্য প্রজন্ম তৈরি করা।",
+        principal_badge: "অধ্যক্ষের বাণী",
+        principal_qual: "এম.এসসি (প্রথম শ্রেণি), পিএইচ.ডি (ঢাকা বিশ্ববিদ্যালয়)",
+        principal_footer: "অধ্যক্ষ, সানরাইজ আইডিয়াল স্কুল অ্যান্ড কলেজ",
+        notice_sub: "তাৎক্ষণিক আপডেট",
+        notice_title: "ডিজিটাল নোটিশ বোর্ড",
+        notice_desc: "পরীক্ষা, ছুটি ও ভর্তি সংক্রান্ত সর্বশেষ বিজ্ঞপ্তিগুলো এখানে দেখুন",
+        cat_all: "সব ক্যাটাগরি",
+        cat_admission: "ভর্তি (Admission)",
+        cat_exam: "পরীক্ষা (Exam)",
+        cat_holiday: "ছুটি (Holiday)",
+        cat_general: "সাধারণ (General)",
+        gallery_sub: "ক্যাম্পাস জীবন",
+        gallery_title: "ফটো গ্যালারি",
+        gal_all: "সব ছবি",
+        gal_campus: "ক্যাম্পাস ও শ্রেণিকক্ষ",
+        gal_lab: "বিজ্ঞান ও কম্পিউটার ল্যাব",
+        gal_events: "বার্ষিক ক্রীড়া ও অনুষ্ঠান",
+        contact_sub: "সরাসরি যোগাযোগ",
+        contact_title: "অফিস ও ক্যাম্পাসের ঠিকানা",
+        addr_label: "ক্যাম্পাসের ঠিকানা",
+        phone_label: "অফিস মোবাইল নম্বর",
+        office_hours: "শনি - বৃহস্পতি: সকাল ৮:০০ - বিকাল ৪:০০",
+        email_label: "ইমেইল ঠিকানা",
+        btn_call_now: "সরাসরি কল করুন",
+        btn_wa_chat: "WhatsApp চ্যাট",
+        footer_desc: "শিক্ষা, শৃঙ্খলা ও নৈতিকতার আলোয় উদ্ভাসিত একটি আদর্শ শিক্ষা প্রতিষ্ঠান।",
+        btn_close: "বন্ধ করুন",
+        view_details: "বিস্তারিত পড়ুন"
+      },
+      en: {
+        nav_home: "Home",
+        nav_about: "About & Message",
+        nav_notices: "Notice Board",
+        nav_gallery: "Gallery",
+        nav_contact: "Contact",
+        btn_admin: "Admin Control Panel",
+        ticker_label: "URGENT NOTICE",
+        hero_badge: "Education Board Approved Institution",
+        btn_view_notices: "View Notice Board",
+        btn_whatsapp: "Chat on WhatsApp",
+        stat_years: "Years of Glory",
+        stat_students: "Students",
+        stat_pass: "Pass Rate",
+        campus_label: "Main Academic Building",
+        campus_loc: "Mirpur-10, Dhaka-1216",
+        about_sub: "About Us",
+        about_title: "Institution Overview & Principal's Message",
+        history_heading: "Our History",
+        mission_title: "Our Mission",
+        mission_desc: "To nurture every student into a moral, science-minded, and confident individual.",
+        vision_title: "Our Vision",
+        vision_desc: "To build a capable generation ready to compete nationally and globally through digital education.",
+        principal_badge: "Principal's Message",
+        principal_qual: "M.Sc (First Class), Ph.D (University of Dhaka)",
+        principal_footer: "Principal, Sunrise Ideal School & College",
+        notice_sub: "Instant Updates",
+        notice_title: "Digital Notice Board",
+        notice_desc: "Stay updated with the latest exam, holiday, and admission announcements",
+        cat_all: "All Categories",
+        cat_admission: "Admission",
+        cat_exam: "Exam",
+        cat_holiday: "Holiday",
+        cat_general: "General",
+        gallery_sub: "Campus Life",
+        gallery_title: "Photo Gallery",
+        gal_all: "All Photos",
+        gal_campus: "Campus & Classrooms",
+        gal_lab: "Science & ICT Lab",
+        gal_events: "Annual Sports & Events",
+        contact_sub: "Get in Touch",
+        contact_title: "Campus Address & Contact",
+        addr_label: "Campus Address",
+        phone_label: "Office Phone Numbers",
+        office_hours: "Sat - Thu: 8:00 AM - 4:00 PM",
+        email_label: "Email Address",
+        btn_call_now: "Call Now",
+        btn_wa_chat: "WhatsApp Chat",
+        footer_desc: "An ideal educational institution illuminated by knowledge, discipline, and morality.",
+        btn_close: "Close",
+        view_details: "Read Details"
+      }
+    };
+
+    // Save data helper
+    function persistData() {
+      localStorage.setItem('eduPlan1Data', JSON.stringify(appData));
+      syncUIWithData();
+    }
+
+    // Show non-blocking Toast Message
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Sync Dynamic Content to DOM
+    function syncUIWithData() {
+      const isBn = currentLang === 'bn';
+      document.getElementById('nav-school-name').textContent = isBn ? appData.schoolNameBn : appData.schoolNameEn;
+      document.getElementById('hero-title').textContent = isBn ? appData.schoolNameBn : appData.schoolNameEn;
+      document.getElementById('footer-school-name').textContent = isBn ? appData.schoolNameBn : appData.schoolNameEn;
+      document.getElementById('nav-eiin').textContent = appData.eiin;
+      document.getElementById('hero-eiin').textContent = appData.eiin;
+      document.getElementById('hero-tagline').textContent = isBn ? appData.taglineBn : appData.taglineEn;
+      document.getElementById('principal-name').textContent = isBn ? appData.principalNameBn : appData.principalNameEn;
+      document.getElementById('principal-message').textContent = isBn ? appData.principalMsgBn : appData.principalMsgEn;
+      document.getElementById('contact-address').textContent = isBn ? appData.addressBn : appData.addressEn;
+
+      // Update ticker
+      const tickerTitles = appData.notices.map(n => `• ${n.title}`).join('   ');
+      document.getElementById('notice-ticker').textContent = tickerTitles || '• কোনো নতুন নোটিশ নেই';
+
+      renderNotices();
+      renderGallery();
+    }
+
+    // Toggle Language (Bangla <-> English)
+    function toggleLanguage() {
+      currentLang = currentLang === 'bn' ? 'en' : 'bn';
+      document.getElementById('lang-label').textContent = currentLang === 'bn' ? 'EN' : 'বাংলা';
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
+        }
+      });
+
+      document.getElementById('notice-search').placeholder = currentLang === 'bn' ? 'নোটিশ খুঁজুন...' : 'Search notices...';
+      syncUIWithData();
+    }
+
+    // Toggle Dark / Light Mode
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('theme-icon');
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        iconEl.classList.remove('fa-sun');
+        iconEl.classList.add('fa-moon');
+      } else {
+        htmlEl.classList.add('dark');
+        iconEl.classList.remove('fa-moon');
+        iconEl.classList.add('fa-sun');
+      }
+    }
+
+    // Toggle Mobile Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Render Digital Notice Board
+    function renderNotices() {
+      const container = document.getElementById('notice-list');
+      const searchQuery = document.getElementById('notice-search').value.toLowerCase();
+      const selectedCat = document.getElementById('notice-category-filter').value;
+
+      const filtered = appData.notices.filter(notice => {
+        const matchesSearch = notice.title.toLowerCase().includes(searchQuery) || notice.details.toLowerCase().includes(searchQuery);
+        const matchesCat = selectedCat === 'all' || notice.category === selectedCat;
+        return matchesSearch && matchesCat;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 dark:text-slate-400">কোনো নোটিশ পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const catBadgeColors = {
+        Admission: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+        Exam: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+        Holiday: 'bg-rose-500/15 text-rose-600 dark:text-rose-400',
+        General: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+      };
+
+      container.innerHTML = filtered.map(notice => `
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 hover:border-indigo-500/50 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${catBadgeColors[notice.category] || catBadgeColors.General}">
+                ${notice.category}
+              </span>
+              <span class="text-xs text-slate-400 font-en"><i class="fa-regular fa-calendar mr-1"></i>${notice.date}</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              ${notice.title}
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 line-clamp-2">
+              ${notice.details}
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-700/50 flex justify-end">
+            <button onclick="openNoticeModal(${notice.id})" class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5 cursor-pointer">
+              <span>${i18n[currentLang].view_details}</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Notice Details Modal
+    function openNoticeModal(id) {
+      const notice = appData.notices.find(n => n.id === id);
+      if (!notice) return;
+      document.getElementById('modal-notice-cat').textContent = notice.category;
+      document.getElementById('modal-notice-date').textContent = notice.date;
+      document.getElementById('modal-notice-title').textContent = notice.title;
+      document.getElementById('modal-notice-body').textContent = notice.details;
+      const modal = document.getElementById('notice-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNoticeModal() {
+      const modal = document.getElementById('notice-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Filter & Render Gallery
+    function filterGallery(category) {
+      currentGalleryFilter = category;
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.className = 'gallery-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer';
+        } else {
+          btn.className = 'gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition cursor-pointer';
+        }
+      });
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const items = currentGalleryFilter === 'all'
+        ? appData.gallery
+        : appData.gallery.filter(item => item.category === currentGalleryFilter);
+
+      grid.innerHTML = items.map(item => `
+        <div onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')" class="group relative rounded-3xl overflow-hidden bg-slate-200 dark:bg-slate-800 aspect-[4/3] border border-slate-200 dark:border-slate-700/70 shadow-sm cursor-pointer">
+          <img 
+            src="${item.url}" 
+            onerror="this.src='https://placehold.co/600x450/1e293b/e2e8f0?text=Campus+Photo'"
+            alt="${item.title}" 
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <span class="inline-block px-2 py-0.5 rounded bg-indigo-600/80 text-[10px] font-semibold uppercase mb-1">${item.category}</span>
+            <h5 class="text-sm font-bold leading-snug">${item.title}</h5>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Lightbox Functions
+    function openLightbox(url, caption) {
+      document.getElementById('lightbox-img').src = url;
+      document.getElementById('lightbox-caption').textContent = caption;
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // ADMIN PANEL LOGIC
+    let isAdminLoggedIn = false;
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (isAdminLoggedIn) {
+        populateAdminFields();
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById('admin-password-input').value;
+      const err = document.getElementById('admin-login-error');
+      if (pass === 'admin123') {
+        isAdminLoggedIn = true;
+        err.classList.add('hidden');
+        document.getElementById('admin-login-view').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+        populateAdminFields();
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      ['general', 'notices', 'gallery'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+        document.getElementById(`tab-btn-${t}`).className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
+      });
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-btn-${tabName}`).className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white cursor-pointer';
+    }
+
+    function populateAdminFields() {
+      document.getElementById('edit-school-name').value = appData.schoolNameBn;
+      document.getElementById('edit-eiin').value = appData.eiin;
+      document.getElementById('edit-tagline').value = appData.taglineBn;
+      document.getElementById('edit-principal-name').value = appData.principalNameBn;
+      document.getElementById('edit-address').value = appData.addressBn;
+      document.getElementById('edit-principal-msg').value = appData.principalMsgBn;
+      renderAdminLists();
+    }
+
+    function saveGeneralInfo() {
+      appData.schoolNameBn = document.getElementById('edit-school-name').value.trim() || appData.schoolNameBn;
+      appData.eiin = document.getElementById('edit-eiin').value.trim() || appData.eiin;
+      appData.taglineBn = document.getElementById('edit-tagline').value.trim() || appData.taglineBn;
+      appData.principalNameBn = document.getElementById('edit-principal-name').value.trim() || appData.principalNameBn;
+      appData.addressBn = document.getElementById('edit-address').value.trim() || appData.addressBn;
+      appData.principalMsgBn = document.getElementById('edit-principal-msg').value.trim() || appData.principalMsgBn;
+      persistData();
+      showToast('প্রতিষ্ঠানের তথ্য সফলভাবে আপডেট হয়েছে!');
+    }
+
+    function addNewNotice() {
+      const title = document.getElementById('new-notice-title').value.trim();
+      const category = document.getElementById('new-notice-cat').value;
+      const details = document.getElementById('new-notice-desc').value.trim();
+      if (!title || !details) {
+        showToast('অনুগ্রহ করে নোটিশের শিরোনাম ও বিবরণ লিখুন।');
+        return;
+      }
+      const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      appData.notices.unshift({
+        id: Date.now(),
+        title,
+        category,
+        date: today,
+        details
+      });
+      document.getElementById('new-notice-title').value = '';
+      document.getElementById('new-notice-desc').value = '';
+      persistData();
+      renderAdminLists();
+      showToast('নতুন নোটিশ প্রকাশিত হয়েছে!');
+    }
+
+    function deleteNotice(id) {
+      appData.notices = appData.notices.filter(n => n.id !== id);
+      persistData();
+      renderAdminLists();
+      showToast('নোটিশ মুছে ফেলা হয়েছে।');
+    }
+
+    function addNewGalleryPhoto() {
+      const title = document.getElementById('new-gal-title').value.trim() || 'ক্যাম্পাস মুহূর্ত';
+      const category = document.getElementById('new-gal-cat').value;
+      const fileInput = document.getElementById('new-gal-file');
+      const urlInput = document.getElementById('new-gal-url').value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          appData.gallery.unshift({
+            id: Date.now(),
+            title,
+            category,
+            url: e.target.result
+          });
+          fileInput.value = '';
+          document.getElementById('new-gal-title').value = '';
+          persistData();
+          renderAdminLists();
+          showToast('নতুন ছবি গ্যালারিতে যুক্ত হয়েছে!');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlInput) {
+        appData.gallery.unshift({
+          id: Date.now(),
+          title,
+          category,
+          url: urlInput
+        });
+        document.getElementById('new-gal-url').value = '';
+        document.getElementById('new-gal-title').value = '';
+        persistData();
+        renderAdminLists();
+        showToast('নতুন ছবি গ্যালারিতে যুক্ত হয়েছে!');
+      } else {
+        showToast('অনুগ্রহ করে একটি ছবি বাছাই করুন অথবা ছবির লিংক দিন।');
+      }
+    }
+
+    function deleteGalleryPhoto(id) {
+      appData.gallery = appData.gallery.filter(g => g.id !== id);
+      persistData();
+      renderAdminLists();
+      showToast('ছবিটি গ্যালারি থেকে সরানো হয়েছে।');
+    }
+
+    function renderAdminLists() {
+      const noticeContainer = document.getElementById('admin-notice-list');
+      noticeContainer.innerHTML = appData.notices.map(n => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">
+          <div class="truncate">
+            <span class="font-bold text-indigo-500">[${n.category}]</span> ${n.title}
+          </div>
+          <button onclick="deleteNotice(${n.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white shrink-0 cursor-pointer">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+
+      const galContainer = document.getElementById('admin-gallery-list');
+      galContainer.innerHTML = appData.gallery.map(g => `
+        <div class="relative rounded-xl overflow-hidden aspect-video bg-slate-800 group">
+          <img src="${g.url}" class="w-full h-full object-cover" />
+          <button onclick="deleteGalleryPhoto(${g.id})" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-lg bg-rose-600 text-white text-xs flex items-center justify-center shadow cursor-pointer">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function resetDemoData() {
+      appData = JSON.parse(JSON.stringify(defaultData));
+      persistData();
+      populateAdminFields();
+      showToast('ডেমো ডাটা আগের অবস্থায় ফিরিয়ে আনা হয়েছে!');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      syncUIWithData();
+    });
+  </script>
+</body>
+</html>
